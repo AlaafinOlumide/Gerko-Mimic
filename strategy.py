@@ -1156,11 +1156,16 @@ class GerkoXAUModel:
             )
             return None
 
-        side = impulse
+        # Trade direction follows the higher-timeframe context (H1/M15),
+        # not short-term M5 momentum. The M5 impulse must confirm it.
+        side = "BUY" if context == "BULLISH" else "SELL"
 
-        if side not in {"BUY", "SELL"}:
+        if impulse != side:
             logger.info(
-                "TREND CHECK | REJECT=impulse neutral"
+                "TREND CHECK | REJECT=impulse against context | "
+                "context=%s | impulse=%s",
+                context,
+                impulse,
             )
             return None
 
@@ -2404,6 +2409,9 @@ class GerkoXAUModel:
 
             candidates = []
 
+            allow_trend = bool(kwargs.get("allow_trend", True))
+            allow_sr = bool(kwargs.get("allow_sr", True))
+
             # =================================================
             # TREND CONTINUATION
             # =================================================
@@ -2555,6 +2563,16 @@ class GerkoXAUModel:
                 candidates.append(
                     break_candidate
                 )
+
+            # =================================================
+            # WINDOW GATE (trend = TC, S/R = SB/RB/BR/RG)
+            # =================================================
+
+            candidates = [
+                c for c in candidates
+                if (c.get("setup_type") == "TC" and allow_trend)
+                or (c.get("setup_type") != "TC" and allow_sr)
+            ]
 
             # =================================================
             # CANDIDATE SUMMARY
