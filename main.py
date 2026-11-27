@@ -233,21 +233,26 @@ def drop_forming_bar(
 # OPERATING WINDOWS
 # ============================================================
 
+# London local time. Signals are only generated inside these windows.
 TREND_WINDOWS = [
     (
-        dtime(23, 0),
-        dtime(3, 0),
+        dtime(8, 30),
+        dtime(11, 0),
     ),
     (
-        dtime(7, 0),
-        dtime(17, 30),
+        dtime(12, 0),
+        dtime(16, 0),
     ),
 ]
 
 SR_WINDOWS = [
     (
-        dtime(4, 0),
-        dtime(22, 0),
+        dtime(8, 30),
+        dtime(11, 0),
+    ),
+    (
+        dtime(12, 0),
+        dtime(16, 0),
     ),
 ]
 
