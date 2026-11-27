@@ -15,9 +15,12 @@ It does not guarantee profit.
 
 ## Sessions (London time)
 
-- Trend setups: 23:00–03:00 and 07:00–17:30
-- Support/resistance setups: 04:00–22:00
+- Signals are generated only in these windows, for all setup types:
+  - 08:30–11:00
+  - 12:00–16:00
 - Market closed: Friday 22:00 until Sunday 22:00
+- Trend setups use the H1/M15 direction. A trade is only taken when the
+  M5 impulse confirms that direction.
 
 ## Grades and lot sizes
 
